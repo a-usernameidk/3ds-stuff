@@ -8,6 +8,20 @@
  * The physical 3D slider still controls the console's actual 3D strength.
  */
 
+/* Only start the services this app needs. libctru's default startup also
+ * mounts the SD card, which this CIA has no permission to do. */
+void __appInit(void) {
+    srvInit();
+    aptInit();
+    hidInit();
+}
+
+void __appExit(void) {
+    hidExit();
+    aptExit();
+    srvExit();
+}
+
 #define TOP_W 400
 #define TOP_H 240
 #define BOT_W 320
