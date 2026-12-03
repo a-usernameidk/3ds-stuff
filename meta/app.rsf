@@ -1,0 +1,21 @@
+# ROM spec for makerom. Used together with: -desc app:4
+# (the template supplies the standard access-control/kernel settings).
+BasicInfo:
+  Title                   : "3DS Stuff"
+  CompanyCode             : "00"
+  ProductCode             : "CTR-P-3DST"
+  ContentType             : Application
+  Logo                    : None
+
+TitleInfo:
+  Category                : Application
+  # Homebrew convention: pick something in 0xF8000-0xFFFFF that no other app on
+  # your console uses. Change this if FBI says it conflicts with another title.
+  UniqueId                : 0xFA3D5
+
+Option:
+  UseOnSD                 : true
+  FreeProductCode         : true
+  MediaFootPadding        : false
+  EnableCrypt             : false
+  EnableCompress          : true
